@@ -1,0 +1,651 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F3FF"
+    android:fillViewport="true"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="40dp">
+
+        <!-- 🌟 Ultra Colorful Vibrant App Bar -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#4F46E5"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="20dp"
+            android:elevation="10dp">
+
+            <TextView
+                android:id="@+id/backButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:gravity="center"
+                android:text="‹"
+                android:textColor="#FFFFFF"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/backButton"
+                android:layout_centerVertical="true"
+                android:orientation="vertical"
+                android:paddingStart="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📝 অনলাইন সদস্য আবেদনপত্র"
+                    android:textColor="#FFFFFF"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="আমিরপুর প্রগতি যুব সংঘ"
+                    android:textColor="#FDE047"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- 🏛️ Club Brand Banner Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="6dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="22dp"
+                    android:background="#EEF2FF">
+
+                    <ImageView
+                        android:layout_width="96dp"
+                        android:layout_height="96dp"
+                        android:src="@drawable/club_logo"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="ক্লাবের লোগো" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:text="আমিরপুর প্রগতি যুব সংঘ"
+                        android:textColor="#312E81"
+                        android:textSize="23sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center"
+                        android:text="তরুণদের নিয়ে গড়া সমৃদ্ধ সমাজ গঠনের অঙ্গীকার"
+                        android:textColor="#4338CA"
+                        android:textSize="13sp"
+                        android:textStyle="italic" />
+
+                    <TextView
+                        android:id="@+id/applicationDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="9dp"
+                        android:background="#E0E7FF"
+                        android:gravity="center"
+                        android:text="📅 আবেদনের তারিখ: স্বয়ংক্রিয়ভাবে নির্ধারিত হবে"
+                        android:textColor="#3730A3"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 🔵 SECTION 1: Personal Information (Vibrant Blue & Sky Theme) -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="5dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#1D4ED8"
+                        android:padding="16dp"
+                        android:text="👤  ১। ব্যক্তিগত তথ্য"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp"
+                        android:background="#EFF6FF">
+
+                        <EditText
+                            android:id="@+id/applicantName"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="আবেদনকারীর নাম *"
+                            android:inputType="textPersonName"
+                            android:padding="14dp"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#64748B"
+                            android:background="#DBEAFE" />
+
+                        <EditText
+                            android:id="@+id/fatherName"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="পিতার নাম"
+                            android:inputType="textPersonName"
+                            android:padding="14dp"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#64748B"
+                            android:background="#DBEAFE" />
+
+                        <EditText
+                            android:id="@+id/motherName"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="মাতার নাম"
+                            android:inputType="textPersonName"
+                            android:padding="14dp"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#64748B"
+                            android:background="#DBEAFE" />
+
+                        <EditText
+                            android:id="@+id/nidNumber"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="জাতীয় পরিচয়পত্র / জন্ম নিবন্ধন নম্বর"
+                            android:inputType="text"
+                            android:padding="14dp"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#64748B"
+                            android:background="#DBEAFE" />
+
+                        <EditText
+                            android:id="@+id/education"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="শিক্ষাগত যোগ্যতা"
+                            android:inputType="text"
+                            android:padding="14dp"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#64748B"
+                            android:background="#DBEAFE" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="বৈবাহিক অবস্থা"
+                            android:textColor="#1E40AF"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:paddingTop="4dp" />
+
+                        <Spinner
+                            android:id="@+id/maritalStatus"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:layout_marginBottom="12dp"
+                            android:background="#BFDBFE" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="ধর্ম"
+                            android:textColor="#1E40AF"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:paddingTop="4dp" />
+
+                        <Spinner
+                            android:id="@+id/religion"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:layout_marginBottom="12dp"
+                            android:background="#BFDBFE" />
+
+                        <EditText
+                            android:id="@+id/birthDate"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="জন্ম তারিখ (দিন-মাস-বছর)"
+                            android:focusable="false"
+                            android:clickable="true"
+                            android:padding="14dp"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#64748B"
+                            android:background="#DBEAFE" />
+
+                        <EditText
+                            android:id="@+id/bloodGroup"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="রক্তের গ্রুপ (যেমন: A+, O+)"
+                            android:inputType="text"
+                            android:padding="14dp"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#64748B"
+                            android:background="#DBEAFE" />
+
+                        <EditText
+                            android:id="@+id/mobileNumber"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="মোবাইল নম্বর *"
+                            android:inputType="phone"
+                            android:padding="14dp"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#64748B"
+                            android:background="#DBEAFE" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="লিঙ্গ"
+                            android:textColor="#1E40AF"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:paddingTop="4dp" />
+
+                        <Spinner
+                            android:id="@+id/gender"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:layout_marginBottom="12dp"
+                            android:background="#BFDBFE" />
+
+                        <EditText
+                            android:id="@+id/profession"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="পেশা"
+                            android:inputType="text"
+                            android:padding="14dp"
+                            android:textColor="#0F172A"
+                            android:textColorHint="#64748B"
+                            android:background="#DBEAFE" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="জাতীয়তা"
+                            android:textColor="#1E40AF"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:paddingTop="4dp" />
+
+                        <Spinner
+                            android:id="@+id/nationality"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:background="#BFDBFE" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 🟢 SECTION 2: Present Address (Emerald & Green Theme) -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="5dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#047857"
+                        android:padding="16dp"
+                        android:text="🏡  ২। বর্তমান ঠিকানা"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp"
+                        android:background="#ECFDF5">
+
+                        <EditText
+                            android:id="@+id/currentVillage"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="গ্রাম"
+                            android:padding="14dp"
+                            android:textColor="#064E3B"
+                            android:textColorHint="#64748B"
+                            android:background="#A7F3D0" />
+
+                        <EditText
+                            android:id="@+id/currentPostOffice"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="ডাকঘর"
+                            android:padding="14dp"
+                            android:textColor="#064E3B"
+                            android:textColorHint="#64748B"
+                            android:background="#A7F3D0" />
+
+                        <EditText
+                            android:id="@+id/currentUpazila"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="উপজেলা"
+                            android:padding="14dp"
+                            android:textColor="#064E3B"
+                            android:textColorHint="#64748B"
+                            android:background="#A7F3D0" />
+
+                        <EditText
+                            android:id="@+id/currentDistrict"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:hint="জেলা"
+                            android:padding="14dp"
+                            android:textColor="#064E3B"
+                            android:textColorHint="#64748B"
+                            android:background="#A7F3D0" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 🟠 SECTION 3: Permanent Address (Golden Orange & Amber Theme) -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="5dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#B45309"
+                        android:padding="16dp"
+                        android:text="📍  ৩। স্থায়ী ঠিকানা"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp"
+                        android:background="#FFFBEB">
+
+                        <CheckBox
+                            android:id="@+id/sameAddressCheck"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="12dp"
+                            android:text="বর্তমান ও স্থায়ী ঠিকানা একই"
+                            android:textColor="#92400E"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <EditText
+                            android:id="@+id/permanentVillage"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="গ্রাম"
+                            android:padding="14dp"
+                            android:textColor="#78350F"
+                            android:textColorHint="#64748B"
+                            android:background="#FDE68A" />
+
+                        <EditText
+                            android:id="@+id/permanentPostOffice"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="ডাকঘর"
+                            android:padding="14dp"
+                            android:textColor="#78350F"
+                            android:textColorHint="#64748B"
+                            android:background="#FDE68A" />
+
+                        <EditText
+                            android:id="@+id/permanentUpazila"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:layout_marginBottom="12dp"
+                            android:hint="উপজেলা"
+                            android:padding="14dp"
+                            android:textColor="#78350F"
+                            android:textColorHint="#64748B"
+                            android:background="#FDE68A" />
+
+                        <EditText
+                            android:id="@+id/permanentDistrict"
+                            android:layout_width="match_parent"
+                            android:layout_height="52dp"
+                            android:hint="জেলা"
+                            android:padding="14dp"
+                            android:textColor="#78350F"
+                            android:textColorHint="#64748B"
+                            android:background="#FDE68A" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 🟣 SECTION 4: Photo & Designation (Deep Purple & Indigo Theme) -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="5dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#6D28D9"
+                        android:padding="16dp"
+                        android:text="🎖️  ৪। সাংগঠনিক তথ্য ও ছবি"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="18dp"
+                        android:background="#F5F3FF">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingEnd="12dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="প্রাথমিক পদবী"
+                                android:textColor="#5B21B6"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/initialDesignation"
+                                android:layout_width="match_parent"
+                                android:layout_height="48dp"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center_vertical"
+                                android:paddingStart="12dp"
+                                android:text="সাধারণ সদস্য"
+                                android:textColor="#4C1D95"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:background="#DDD6FE" />
+
+                            <Button
+                                android:id="@+id/choosePhotoButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="50dp"
+                                android:layout_marginTop="16dp"
+                                android:backgroundTint="#7C3AED"
+                                android:text="📷  ছবি আপলোড করুন"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:id="@+id/applicantPhoto"
+                            android:layout_width="115dp"
+                            android:layout_height="140dp"
+                            android:background="#C4B5FD"
+                            android:padding="4dp"
+                            android:scaleType="centerCrop"
+                            android:src="@android:drawable/ic_menu_camera"
+                            android:contentDescription="আবেদনকারীর ছবি" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 🔴 SECTION 5: Declaration & Vibrant Action Button -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="5dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#BE123C"
+                        android:padding="16dp"
+                        android:text="📜  ৫। অঙ্গীকারনামা"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="18dp"
+                        android:background="#FFF1F2">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="আমি অঙ্গীকার করছি যে, আমিরপুর প্রগতি যুব সংঘের নীতিমালা, নিয়মাবলি এবং শৃঙ্খলা মেনে চলব। সংগঠনের স্বার্থবিরোধী কোনো কার্যক্রমের সাথে নিজেকে যুক্ত করব না।"
+                            android:textColor="#881337"
+                            android:textSize="14sp"
+                            android:lineSpacingExtra="5dp" />
+
+                        <CheckBox
+                            android:id="@+id/agreementCheck"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:text="আমি উপরোক্ত অঙ্গীকারনামায় সম্পূর্ণ সম্মত"
+                            android:textColor="#BE123C"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <Button
+                            android:id="@+id/submitApplicationButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:layout_marginTop="20dp"
+                            android:backgroundTint="#E11D48"
+                            android:text="🚀  আবেদনপত্র জমা দিন"
+                            android:textColor="#FFFFFF"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_payment_page"
+    android:fillViewport="true"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="28dp">
+
+        <!-- Premium header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="8dp"
+            android:paddingBottom="14dp">
+
+            <ImageButton
+                android:id="@+id/paymentBackButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_header_icon"
+                android:contentDescription="ফিরে যান"
+                android:padding="11dp"
+                android:src="@android:drawable/ic_media_previous"
+                android:tint="#FFFFFF" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="চাঁদা ও পেমেন্ট"
+                    android:textColor="#FFF4CC"
+                    android:textSize="23sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:text="আমিরপুর প্রগতি যুব সংঘ"
+                    android:textColor="#D7EAE5"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_header_icon"
+                android:gravity="center"
+                android:text="৳"
+                android:textColor="#FFE29A"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Intro / hero -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_payment_hero"
+            android:elevation="5dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="নিরাপদ পেমেন্ট • সহজ সহযোগিতা"
+                android:textColor="#FFE8AE"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:text="আপনার সহযোগিতাই আমাদের শক্তি"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="3dp"
+                android:text="চাঁদা বা অনুদান জমা দিন সহজেই। পেমেন্ট তথ্য যাচাইয়ের পর ক্যাশিয়ার অনুমোদন করবেন।"
+                android:textColor="#E0F2ED"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- bKash payment card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_bkash_card"
+            android:elevation="6dp"
+            android:orientation="vertical"
+            android:padding="19dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="bKash"
+                    android:textColor="#FFFFFF"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_payment_pill"
+                    android:paddingStart="11dp"
+                    android:paddingEnd="11dp"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:text="পেমেন্ট নম্বর"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="13dp"
+                android:layout_marginBottom="13dp"
+                android:background="#66FFFFFF" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:letterSpacing="0.04"
+                android:text="01944965581"
+                android:textColor="#FFFFFF"
+                android:textSize="29sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center"
+                android:text="ক্যাশিয়ার • মাওলা বক্স"
+                android:textColor="#FFE5F1"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13dp"
+                android:background="@drawable/bg_bkash_instruction"
+                android:padding="12dp"
+                android:text="💳  Send Money / Payment\nউপরের নম্বরে টাকা পাঠিয়ে Transaction ID এবং প্রেরকের নম্বর নিচের ফর্মে লিখুন।"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:lineSpacingExtra="3dp" />
+        </LinearLayout>
+
+        <!-- Select payer type -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="23dp"
+            android:layout_marginBottom="11dp"
+            android:text="আপনি কোন ধরনের পেমেন্ট করবেন?"
+            android:textColor="#FFF1C7"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <Button
+                android:id="@+id/memberPaymentButton"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_member_button"
+                android:backgroundTint="@null"
+                android:elevation="3dp"
+                android:text="👤  আমি সদস্য"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/supporterPaymentButton"
+                android:layout_width="0dp"
+                android:layout_height="58dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_supporter_button"
+                android:backgroundTint="@null"
+                android:elevation="3dp"
+                android:text="🤝  আমি সহযোগী"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Member form -->
+        <LinearLayout
+            android:id="@+id/memberPaymentForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_form_member"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="17dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="👤  সদস্য পেমেন্ট"
+                android:textColor="#087F67"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="সদস্য নির্বাচন করুন"
+                android:textColor="#344054"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/memberSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
+
+            <TextView
+                android:id="@+id/memberMobileText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_info_blue"
+                android:padding="13dp"
+                android:text="📱 মোবাইল: —"
+                android:textColor="#245B82"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/memberDueText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_info_gold"
+                android:padding="13dp"
+                android:text="💰 বর্তমান বকেয়া: ৳ 0"
+                android:textColor="#8D5A00"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="পেমেন্টের ধরন"
+                android:textColor="#344054"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/memberPaymentMethodSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
+
+            <EditText
+                android:id="@+id/memberAmountEditText"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="11dp"
+                android:hint="পেমেন্টের পরিমাণ (৳)"
+                android:inputType="numberDecimal"
+                android:padding="13dp"
+                android:textColor="#123B32"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/memberTransactionIdEditText"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="10dp"
+                android:hint="bKash Transaction ID"
+                android:inputType="text"
+                android:padding="13dp"
+                android:textColor="#123B32"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/memberSenderNumberEditText"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="10dp"
+                android:hint="যে নম্বর থেকে টাকা পাঠিয়েছেন"
+                android:inputType="phone"
+                android:padding="13dp"
+                android:textColor="#123B32"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/memberSubmitButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_member_submit"
+                android:backgroundTint="@null"
+                android:elevation="3dp"
+                android:text="পেমেন্ট জমা দিন  →"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Supporter form -->
+        <LinearLayout
+            android:id="@+id/supporterPaymentForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_form_supporter"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="17dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🤝  সহযোগিতা / অনুদান"
+                android:textColor="#4F46A5"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/supporterNameEditText"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="15dp"
+                android:hint="আপনার নাম"
+                android:inputType="textPersonName"
+                android:padding="13dp"
+                android:textColor="#123B32"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/supporterMobileEditText"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="10dp"
+                android:hint="মোবাইল নম্বর"
+                android:inputType="phone"
+                android:padding="13dp"
+                android:textColor="#123B32"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13dp"
+                android:text="সহযোগিতার ধরন"
+                android:textColor="#344054"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/supportTypeSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
+
+            <EditText
+                android:id="@+id/supporterAmountEditText"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="10dp"
+                android:hint="পেমেন্টের পরিমাণ (৳)"
+                android:inputType="numberDecimal"
+                android:padding="13dp"
+                android:textColor="#123B32"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/supporterNoteEditText"
+                android:layout_width="match_parent"
+                android:layout_height="86dp"
+                android:layout_marginTop="10dp"
+                android:gravity="top"
+                android:hint="অতিরিক্ত তথ্য / Note (ঐচ্ছিক)"
+                android:inputType="textMultiLine"
+                android:padding="13dp"
+                android:textColor="#123B32"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/supporterTransactionIdEditText"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="10dp"
+                android:hint="bKash Transaction ID"
+                android:inputType="text"
+                android:padding="13dp"
+                android:textColor="#123B32"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/supporterSenderNumberEditText"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="10dp"
+                android:hint="যে নম্বর থেকে টাকা পাঠিয়েছেন"
+                android:inputType="phone"
+                android:padding="13dp"
+                android:textColor="#123B32"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/supporterSubmitButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_supporter_submit"
+                android:backgroundTint="@null"
+                android:elevation="3dp"
+                android:text="অনুদান জমা দিন  →"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Status -->
+        <TextView
+            android:id="@+id/paymentStatusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/bg_status"
+            android:gravity="center"
+            android:padding="13dp"
+            android:text=""
+            android:textColor="#DDEFE9"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="আমিরপুর প্রগতি যুব সংঘ  •  একতা, সহযোগিতা ও উন্নয়ন"
+            android:textColor="#C7DED5"
+            android:textSize="10sp" />
+    </LinearLayout>
+</ScrollView>

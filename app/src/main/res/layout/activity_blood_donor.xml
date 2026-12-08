@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/blood_page_bg">
+
+    <!-- Glossy red ECG header; Kotlin draws a continuously moving heartbeat behind the content. -->
+    <FrameLayout
+        android:id="@+id/bloodHeaderContainer"
+        android:layout_width="match_parent"
+        android:layout_height="148dp"
+        android:background="@drawable/blood_header_bg">
+
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="14dp">
+
+        <ImageButton
+            android:id="@+id/bloodBackButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@android:color/transparent"
+            android:src="@android:drawable/ic_menu_revert"
+            android:tint="#FFFFFF"
+            android:contentDescription="ফিরে যান" />
+
+        <TextView
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:layout_marginStart="2dp"
+            android:background="@drawable/blood_logo_bg"
+            android:gravity="center"
+            android:text="♥"
+            android:textColor="#FFFFFF"
+            android:textSize="37sp"
+            android:contentDescription="রক্তদানের প্রতীক" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingStart="7dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="আমিরপুর প্রগতি যুব সংঘ"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center"
+                android:text="রক্তদাতা তালিকা"
+                android:textColor="#FFE0E8"
+                android:textSize="23sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center"
+                android:text="জরুরি প্রয়োজনে রক্তদাতার সঙ্গে যোগাযোগ করুন"
+                android:textColor="#FFEAF0"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Decorative blood-drop watermark, not a replacement for the group's official logo. -->
+        <TextView
+            android:layout_width="34dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:alpha="0.22"
+            android:text="🩸"
+            android:textSize="28sp" />
+      </LinearLayout>
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="28dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="16dp"
+                android:background="@drawable/blood_intro_bg">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🩸 রক্তদাতা খুঁজুন"
+                    android:textColor="#A6002B"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center"
+                    android:text="আপনার এলাকার রক্তদাতার সঙ্গে সহজেই যোগাযোগ করুন"
+                    android:textColor="#80515F"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="17dp"
+                android:text="📍  এলাকা / পাড়া নির্বাচন"
+                android:textColor="#A6002B"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/areaSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/blood_spinner_bg"
+                android:paddingStart="13dp"
+                android:paddingEnd="13dp"
+                android:spinnerMode="dropdown" />
+
+            <EditText
+                android:id="@+id/bloodSearchEditText"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/blood_search_bg"
+                android:hint="🔎  ডোনারের নাম দিয়ে খুঁজুন..."
+                android:inputType="text"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:textColor="#641026"
+                android:textColorHint="#A77B87"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="🩸  রক্তের গ্রুপ অনুযায়ী বাছাই করুন"
+                android:textColor="#A6002B"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/bloodGroupSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/blood_spinner_bg"
+                android:paddingStart="13dp"
+                android:paddingEnd="13dp"
+                android:spinnerMode="dropdown" />
+
+            <TextView
+                android:id="@+id/bloodStatusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:gravity="center"
+                android:padding="14dp"
+                android:text="⏳ তথ্য লোড হচ্ছে..."
+                android:textColor="#A34C65"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:id="@+id/bloodDonorContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

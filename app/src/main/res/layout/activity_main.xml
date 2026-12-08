@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/rootLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#DDF5DF">
+    <LinearLayout android:id="@+id/headerArea" android:layout_width="match_parent" android:layout_height="116dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="12dp" android:background="#00551F" android:elevation="8dp">
+        <TextView android:id="@+id/menuButton" android:layout_width="38dp" android:layout_height="48dp" android:gravity="center" android:text="☰" android:textColor="#FFFFFF" android:textSize="27sp" android:clickable="true" android:focusable="true" />
+        <ImageView android:id="@+id/clubLogo" android:layout_width="58dp" android:layout_height="58dp" android:layout_marginStart="5dp" android:src="@drawable/club_logo" android:scaleType="centerCrop" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp" android:paddingEnd="6dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="আমিরপুর প্রগতি যুব সংঘ" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="ঐক্য • সেবা • উন্নয়ন" android:textColor="#80CBC4" android:textSize="10sp" />
+        </LinearLayout>
+        <TextView android:id="@+id/cashierLogin" android:layout_width="wrap_content" android:layout_height="58dp" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="♟ ক্যাশিয়ার&#10;লগইন" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_cashier_button" android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="18dp" android:background="#DDF5DF">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="12dp" android:background="#D90016" android:elevation="4dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="নোটিশ" android:textSize="15sp" android:layout_marginEnd="8dp" android:textColor="#FFFFFF" android:textStyle="bold" android:background="#B90012" android:padding="8dp" />
+                <TextView android:id="@+id/noticeText" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="আমিরপুর প্রগতি যুব সংঘের তথ্য লোড হচ্ছে..." android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" android:singleLine="true" android:ellipsize="marquee" android:marqueeRepeatLimit="marquee_forever" android:focusable="true" android:focusableInTouchMode="true" />
+            </LinearLayout>
+            <FrameLayout android:id="@+id/bannerContainer" android:layout_width="match_parent" android:layout_height="188dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:layout_marginTop="2dp" android:layout_marginBottom="8dp" android:background="#FFFFFF" android:visibility="visible" android:elevation="5dp">
+                <ImageView android:id="@+id/bannerImage" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
+                <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="#70000000" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:id="@+id/bannerTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" />
+                    <TextView android:id="@+id/bannerDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#E0F2F1" android:textSize="13sp" android:maxLines="3" android:ellipsize="end" />
+                </LinearLayout>
+            </FrameLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="0dp" android:layout_marginTop="4dp" android:layout_marginBottom="6dp" android:text="আমাদের সেবা ও কার্যক্রম" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" android:gravity="center" android:background="#007A2D" android:paddingTop="8dp" android:paddingBottom="8dp" android:layout_marginEnd="0dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="5dp" android:paddingEnd="5dp">
+                <TextView android:id="@+id/memberButton" android:layout_width="0dp" android:layout_height="94dp" android:layout_weight="1" android:layout_margin="4dp" android:gravity="center" android:text="সদস্য তালিকা" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_service_member" android:elevation="3dp" android:clickable="true" android:focusable="true" android:padding="4dp" android:drawableTop="@drawable/ic_service_members" android:drawablePadding="4dp" android:contentDescription="সদস্য তালিকা" android:minHeight="94dp" />
+                <TextView android:id="@+id/committeeButton" android:layout_width="0dp" android:layout_height="94dp" android:layout_weight="1" android:layout_margin="4dp" android:gravity="center" android:text="কমিটি" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_service_committee" android:elevation="3dp" android:clickable="true" android:focusable="true" android:padding="4dp" android:drawableTop="@drawable/ic_service_committee" android:drawablePadding="4dp" android:contentDescription="কমিটি" android:minHeight="94dp" />
+                <TextView android:id="@+id/bloodButton" android:layout_width="0dp" android:layout_height="94dp" android:layout_weight="1" android:layout_margin="4dp" android:gravity="center" android:text="রক্তদাতা" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_service_blood" android:elevation="3dp" android:clickable="true" android:focusable="true" android:padding="4dp" android:drawableTop="@drawable/ic_service_blood" android:drawablePadding="4dp" android:contentDescription="রক্তদাতা" android:minHeight="94dp" />
+                <TextView android:id="@+id/meetingButton" android:layout_width="0dp" android:layout_height="94dp" android:layout_weight="1" android:layout_margin="4dp" android:gravity="center" android:text="সভা ও মিটিং" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_service_meeting" android:elevation="3dp" android:clickable="true" android:focusable="true" android:padding="4dp" android:drawableTop="@drawable/ic_service_meeting" android:drawablePadding="4dp" android:contentDescription="সভা ও মিটিং" android:minHeight="94dp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="5dp" android:paddingEnd="5dp">
+                <TextView android:id="@+id/paymentButton" android:layout_width="0dp" android:layout_height="94dp" android:layout_weight="1" android:layout_margin="4dp" android:gravity="center" android:text="চাঁদা / পেমেন্ট" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_service_payment" android:elevation="3dp" android:clickable="true" android:focusable="true" android:padding="4dp" android:drawableTop="@drawable/ic_service_payment" android:drawablePadding="4dp" android:contentDescription="চাঁদা / পেমেন্ট" android:minHeight="94dp" />
+                <TextView android:id="@+id/ramadanButton" android:layout_width="0dp" android:layout_height="94dp" android:layout_weight="1" android:layout_margin="4dp" android:gravity="center" android:text="রমজান সহায়তা ফান্ড" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_service_ramadan" android:elevation="3dp" android:clickable="true" android:focusable="true" android:padding="4dp" android:drawableTop="@drawable/ic_service_ramadan" android:drawablePadding="4dp" android:contentDescription="রমজান সহায়তা ফান্ড" android:minHeight="94dp" />
+                <TextView android:id="@+id/supportButton" android:layout_width="0dp" android:layout_height="94dp" android:layout_weight="1" android:layout_margin="4dp" android:gravity="center" android:text="সহযোগিতা ও অভিযোগ" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_service_support" android:elevation="3dp" android:clickable="true" android:focusable="true" android:padding="4dp" android:drawableTop="@drawable/ic_service_support" android:drawablePadding="4dp" android:contentDescription="সহযোগিতা ও অভিযোগ" android:minHeight="94dp" />
+                <TextView android:id="@+id/constitutionButton" android:layout_width="0dp" android:layout_height="94dp" android:layout_weight="1" android:layout_margin="4dp" android:gravity="center" android:text="সংবিধান" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/bg_service_constitution" android:elevation="3dp" android:clickable="true" android:focusable="true" android:padding="4dp" android:drawableTop="@drawable/ic_service_constitution" android:drawablePadding="4dp" android:contentDescription="সংবিধান" android:minHeight="94dp" />
+            </LinearLayout>
+
+            <!-- Movie Server এবং Live Sports: সংবিধানের ঠিক নিচে পাশাপাশি -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp">
+
+                <TextView
+                    android:id="@+id/movieServerButton"
+                    android:layout_width="0dp"
+                    android:layout_height="94dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:gravity="center"
+                    android:text="🎬&#10;Movie Server"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_service_constitution"
+                    android:elevation="3dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="4dp"
+                    android:contentDescription="Movie Server"
+                    android:minHeight="94dp" />
+
+                <TextView
+                    android:id="@+id/liveSportsButton"
+                    android:layout_width="0dp"
+                    android:layout_height="94dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:gravity="center"
+                    android:text="⚽&#10;Live Sports"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_service_meeting"
+                    android:elevation="3dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="4dp"
+                    android:contentDescription="Live Sports"
+                    android:minHeight="94dp" />
+            </LinearLayout>
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:text="আমাদের মানুষ" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:gravity="center" android:background="#007A2D" android:padding="8dp" android:layout_marginEnd="10dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginBottom="6dp" android:text="🏛️ উপদেষ্টা পরিষদ" android:textColor="#0D47A1" android:textSize="15sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="6dp" android:orientation="vertical" android:gravity="center" android:padding="8dp" android:background="@drawable/bg_reference_panel" android:elevation="2dp">
+                    <ImageView android:id="@+id/advisorAzgarPhoto" android:layout_width="82dp" android:layout_height="82dp" android:src="@drawable/advisor_azgar_ali" android:scaleType="centerCrop" android:background="@drawable/bg_round_photo" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="মুহাঃ আজগর আলী" android:textColor="#00251A" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:text="ম্যানেজার, ইসলামী ব্যাংক পিএলসি" android:textColor="#546E7A" android:textSize="10sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="মাননীয় উপদেষ্টা" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" android:background="@drawable/bg_advisor_badge" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="6dp" android:orientation="vertical" android:gravity="center" android:padding="8dp" android:background="@drawable/bg_reference_panel" android:elevation="2dp">
+                    <ImageView android:id="@+id/advisorJahirPhoto" android:layout_width="82dp" android:layout_height="82dp" android:src="@drawable/advisor_jahir_raihan" android:scaleType="centerCrop" android:background="@drawable/bg_round_photo" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="জহির রায়হান" android:textColor="#00251A" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:text="বিশিষ্ট ব্যবসায়ী" android:textColor="#546E7A" android:textSize="10sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="মাননীয় উপদেষ্টা" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" android:background="@drawable/bg_advisor_badge" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginTop="16dp" android:layout_marginBottom="6dp" android:text="⭐ কার্যনির্বাহী নেতৃত্ব" android:textColor="#0D47A1" android:textSize="15sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="6dp" android:orientation="vertical" android:gravity="center" android:padding="8dp" android:background="@drawable/bg_reference_panel" android:elevation="2dp">
+                    <ImageView android:layout_width="82dp" android:layout_height="82dp" android:src="@drawable/alamgir_hossain" android:scaleType="centerCrop" android:background="@drawable/bg_round_photo" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="আলমগীর হোসেন" android:textColor="#00251A" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="সভাপতি" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" android:background="@drawable/bg_president_badge" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="6dp" android:orientation="vertical" android:gravity="center" android:padding="8dp" android:background="@drawable/bg_reference_panel" android:elevation="2dp">
+                    <ImageView android:layout_width="82dp" android:layout_height="82dp" android:src="@drawable/gazi_shakruzzaman" android:scaleType="centerCrop" android:background="@drawable/bg_round_photo" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="গাজী এম শাকুরুজ্জামান" android:textColor="#00251A" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="সাধারণ সম্পাদক" android:textColor="#FFFFFF" android:textSize="9sp" android:textStyle="bold" android:background="@drawable/bg_secretary_badge" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:layout_marginTop="12dp" android:layout_marginBottom="6dp" android:text="আর্থিক তথ্য ও তহবিল" android:textColor="#075B2B" android:textSize="18sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:orientation="vertical" android:padding="18dp" android:gravity="center" android:background="@drawable/bg_reference_finance" android:elevation="3dp" android:layout_marginTop="4dp" android:layout_marginBottom="8dp" android:minHeight="138dp" android:visibility="visible">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="বর্তমান তহবিল ব্যালেন্স" android:textColor="#E0F2F1" android:textSize="12sp" />
+                <TextView android:id="@+id/balanceText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="৳ —" android:textColor="#FFFFFF" android:textSize="30sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="লাইভ ডাটা সিংক হচ্ছে" android:textColor="#B2DFDB" android:textSize="10sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:layout_marginTop="14dp" android:orientation="vertical" android:gravity="center" android:padding="14dp" android:background="@drawable/bg_reference_join" android:elevation="2dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="📝 সংগঠনের সদস্য হতে চান?" android:textColor="#004D40" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:id="@+id/profileButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="10dp" android:gravity="center" android:text="নতুন সদস্য আবেদন" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:background="@drawable/bg_join_button" android:clickable="true" android:focusable="true" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical" android:gravity="center" android:padding="20dp" android:background="#00451D">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="🌿 আমিরপুর প্রগতি যুব সংঘ" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:text="ঐক্য • সেবা • উন্নয়ন • মানবতা" android:textColor="#80CBC4" android:textSize="11sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="© ২০২৬ আমিরপুর প্রগতি যুব সংঘ • সর্বস্বত্ব সংরক্ষিত" android:textColor="#B2DFDB" android:textSize="9sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "526182266900",
+    "project_id": "amirpur-pragati-jubo-sangha",
+    "storage_bucket": "amirpur-pragati-jubo-sangha.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:526182266900:android:de238a653f84efdc664f01",
+        "android_client_info": {
+          "package_name": "com.amirpurpragati.jubosangha"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeugjAkijPDnbEdDYCRxxWYCVlLHHmlBw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
