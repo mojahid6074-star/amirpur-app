@@ -94,6 +94,8 @@ class MainActivity : Activity() {
         setupBalanceLocker()
         loadAppContent()
         loadFinancialData()
+
+        AppUpdater.checkForUpdate(this)
     }
 
 
