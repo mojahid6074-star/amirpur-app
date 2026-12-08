@@ -71,7 +71,7 @@
                     android:layout_weight="1"
                     android:layout_margin="4dp"
                     android:gravity="center"
-                    android:text="⚽&#10;Live Sports"
+                    android:text="📺&#10;Live TV"
                     android:textColor="#FFFFFF"
                     android:textSize="12sp"
                     android:textStyle="bold"

@@ -147,9 +147,9 @@ class MainActivity : Activity() {
             openMovieServer()
         }
 
-        // ⚽ Live Sports
+        // 📺 Live TV
         findViewById<TextView>(R.id.liveSportsButton).setOnClickListener {
-            showComingSoon("Live Sports")
+            openLiveTv()
         }
 
         // 📝 নতুন সদস্য আবেদন
@@ -251,6 +251,21 @@ class MainActivity : Activity() {
             Toast.makeText(
                 this,
                 "Movie Server পেজ খোলা যাচ্ছে না",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    // 📺 Live TV - অ্যাপের ভেতরে TV Explorer
+    private fun openLiveTv() {
+        try {
+            startActivity(
+                Intent(this, LiveTvActivity::class.java)
+            )
+        } catch (e: Exception) {
+            Toast.makeText(
+                this,
+                "Live TV পেজ খোলা যাচ্ছে না",
                 Toast.LENGTH_SHORT
             ).show()
         }
