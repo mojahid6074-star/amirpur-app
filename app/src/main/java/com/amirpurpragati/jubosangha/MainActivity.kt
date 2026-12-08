@@ -15,6 +15,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.EditText
 import android.widget.Toast
 import android.animation.ArgbEvaluator
 import android.animation.ValueAnimator
@@ -29,6 +30,11 @@ import android.content.pm.PackageManager
 import android.os.Build
 
 class MainActivity : Activity() {
+
+    // Balance locker state
+    private val balanceHandler = Handler(Looper.getMainLooper())
+    private var balanceHideRunnable: Runnable? = null
+    private var currentBalanceValue: String = "৳ —"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -85,6 +91,7 @@ class MainActivity : Activity() {
         // =========================================================
 
         setupHomeButtons()
+        setupBalanceLocker()
         loadAppContent()
         loadFinancialData()
     }
@@ -971,6 +978,144 @@ class MainActivity : Activity() {
     }
 
 
+    // =========================================================
+    // BALANCE LOCKER: swipe -> password -> 3D card for 5 seconds
+    // =========================================================
+    private fun setupBalanceLocker() {
+        val lockPanel = findViewById<LinearLayout>(R.id.balanceLockPanel)
+        val passwordPanel = findViewById<LinearLayout>(R.id.balancePasswordPanel)
+        val balanceCard = findViewById<LinearLayout>(R.id.balanceCard)
+        val slider = findViewById<TextView>(R.id.balanceSlideUnlock)
+        val slideTrack = findViewById<FrameLayout>(R.id.balanceSlideTrack)
+        val passwordInput = findViewById<EditText>(R.id.balancePasswordInput)
+        val passwordButton = findViewById<TextView>(R.id.balancePasswordButton)
+
+        var downX = 0f
+        var swipeHandled = false
+
+        // Swipe gesture-টি ScrollView বা অন্য parent যেন intercept করতে না পারে
+        fun disallowParentIntercept(disallow: Boolean) {
+            var parent = slideTrack.parent
+            while (parent != null) {
+                parent.requestDisallowInterceptTouchEvent(disallow)
+                parent = parent.parent
+            }
+        }
+
+        fun openPasswordPanel() {
+            if (swipeHandled) return
+            swipeHandled = true
+            disallowParentIntercept(false)
+            slider.animate().cancel()
+            slider.translationX = 0f
+            lockPanel.visibility = View.GONE
+            passwordPanel.visibility = View.VISIBLE
+            passwordInput.requestFocus()
+        }
+
+        slider.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> {
+                    downX = event.rawX
+                    swipeHandled = false
+                    disallowParentIntercept(true)
+                    true
+                }
+
+                android.view.MotionEvent.ACTION_MOVE -> {
+                    if (!swipeHandled) {
+                        val maxTravel = (slideTrack.width - slider.width).coerceAtLeast(0)
+                        if (maxTravel > 0) {
+                            val dx = (event.rawX - downX).coerceIn(0f, maxTravel.toFloat())
+                            slider.translationX = dx
+
+                            // ট্র্যাকের ৯০% টানলে তবেই পাসওয়ার্ড প্যানেল খুলবে
+                            if (dx >= maxTravel * 0.90f) {
+                                openPasswordPanel()
+                            }
+                        }
+                    }
+                    true
+                }
+
+                android.view.MotionEvent.ACTION_UP,
+                android.view.MotionEvent.ACTION_CANCEL -> {
+                    disallowParentIntercept(false)
+                    if (!swipeHandled) {
+                        slider.animate().cancel()
+                        slider.animate()
+                            .translationX(0f)
+                            .setDuration(180L)
+                            .start()
+                    }
+                    true
+                }
+
+                else -> true
+            }
+        }
+
+        passwordButton.setOnClickListener {
+            val enteredPassword = passwordInput.text?.toString().orEmpty()
+
+            if (enteredPassword == "amirpur") {
+                passwordInput.text?.clear()
+                passwordPanel.visibility = View.GONE
+                lockPanel.visibility = View.GONE
+                balanceCard.visibility = View.VISIBLE
+
+                // 3D flip-in effect
+                val density = resources.displayMetrics.density
+                balanceCard.cameraDistance = 12000f * density
+                balanceCard.rotationY = -70f
+                balanceCard.rotationX = 18f
+                balanceCard.scaleX = 0.82f
+                balanceCard.scaleY = 0.82f
+                balanceCard.alpha = 0f
+
+                balanceCard.animate()
+                    .rotationY(0f)
+                    .rotationX(0f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .alpha(1f)
+                    .setDuration(650L)
+                    .start()
+
+                balanceHideRunnable?.let { balanceHandler.removeCallbacks(it) }
+                balanceHideRunnable = Runnable {
+                    balanceCard.animate().cancel()
+                    balanceCard.animate()
+                        .rotationY(70f)
+                        .rotationX(-12f)
+                        .scaleX(0.82f)
+                        .scaleY(0.82f)
+                        .alpha(0f)
+                        .setDuration(350L)
+                        .withEndAction {
+                            balanceCard.visibility = View.GONE
+                            balanceCard.rotationY = 0f
+                            balanceCard.rotationX = 0f
+                            balanceCard.scaleX = 1f
+                            balanceCard.scaleY = 1f
+                            balanceCard.alpha = 1f
+                            passwordPanel.visibility = View.GONE
+                            lockPanel.visibility = View.VISIBLE
+                            slider.translationX = 0f
+                        }
+                        .start()
+                }
+
+                // পাঁচ সেকেন্ড দৃশ্যমান থাকার পর আবার লক হবে
+                balanceHandler.postDelayed(balanceHideRunnable!!, 5000L)
+            } else {
+                passwordInput.text?.clear()
+                passwordInput.error = "ভুল পাসওয়ার্ড"
+                Toast.makeText(this, "পাসওয়ার্ড সঠিক নয়", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
     private fun loadFinancialData() {
 
         Thread {
@@ -1013,14 +1158,12 @@ class MainActivity : Activity() {
 
                 runOnUiThread {
 
+                    currentBalanceValue =
+                        "৳ " + String.format("%,.0f", currentBalance)
+
                     findViewById<TextView>(
                         R.id.balanceText
-                    )?.text =
-                        "৳ " +
-                                String.format(
-                                    "%,.0f",
-                                    currentBalance
-                                )
+                    )?.text = currentBalanceValue
                 }
 
             } catch (_: Exception) {
@@ -1400,6 +1543,11 @@ class MainActivity : Activity() {
         bannerBorderAnimator?.cancel()
 
         bannerBorderAnimator = null
+
+        balanceHideRunnable?.let {
+            balanceHandler.removeCallbacks(it)
+        }
+        balanceHideRunnable = null
 
         super.onDestroy()
     }
